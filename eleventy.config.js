@@ -14,6 +14,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({
     "node_modules/@sveltia/cms/dist/sveltia-cms.js": "admin/sveltia-cms.js",
+    // CMS v5 loads these modules relative to the main script on demand.
+    "node_modules/@sveltia/cms/dist/chunks/*.js": "admin/chunks",
+    "node_modules/@sveltia/cms/dist/chunks/assets/*.js": "admin/chunks/assets",
   });
 
   eleventyConfig.addWatchTarget("src/assets/css/");
