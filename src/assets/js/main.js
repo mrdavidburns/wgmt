@@ -81,7 +81,7 @@ if (form) {
         return;
       }
       throw new Error('Form endpoint returned ' + res.status);
-    } catch (err) {
+    } catch {
       btn.disabled = false;
       btn.textContent = 'Request My Estimate';
       let msg = form.querySelector('.form-error');

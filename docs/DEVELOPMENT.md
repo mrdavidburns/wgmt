@@ -121,6 +121,76 @@ disabled the native POST still works and Formspree shows its own thank-you.
 - **Form** — AJAX POST with JSON accept header; falls back to a phone-call
   error message on failure
 
+## Testing
+
+```bash
+npx playwright install chromium   # once, downloads the test browser
+npm test                          # everything (≈15s)
+npm run test:build                # build checks only — fast, no browser
+npm run test:e2e                  # browser tests only
+```
+
+Both suites build with `PATH_PREFIX=/wgmt/` first, so they test what
+actually deploys.
+
+- **Build checks** (`tests/build/`, Node's built-in `node:test`) read `_site/`:
+  every expected page exists with a title, one `<h1>` and a meta description;
+  no `{{`, `undefined` or `[object Object]` leaks; every internal
+  `href`/`src`/`srcset`/meta-refresh/`data-thanks-url` and CSS `url()`
+  resolves and carries the path prefix exactly once; sitemap, robots.txt,
+  JSON-LD and redirect stubs are sound; the Sveltia bundle is copied and every
+  `file:` in `src/admin/config.yml` exists.
+- **Browser tests** (`tests/e2e/`, Playwright, Chromium at desktop and Pixel 7
+  sizes) serve `_site/` like GitHub Pages (`tests/serve.js`): every sitemap
+  page loads without JS errors or 404s, old URLs redirect, mobile nav, stone
+  filters and favorites work, the form reaches `/thanks/` (Formspree is mocked —
+  no real submissions), and the CMS admin boots. Requests to other sites are
+  blocked so tests don't depend on the network.
+
+`.github/workflows/ci.yml` runs the same commands on every pull request.
+Renovate's automerge waits for it, so a dependency update that breaks the
+site stays open for review instead of merging. On failure, the Playwright
+report and traces are attached to the run as an artifact
+(`npx playwright show-trace <trace.zip>` to replay).
+
+Add a test when you add a page type or a behavior to `main.js`. Pages listed
+in the sitemap and redirects in `redirects.json` are picked up automatically.
+
+## Linting and security checks
+
+```bash
+npm run lint        # ESLint (JS), Stylelint (CSS), html-validate (built HTML)
+npm run security    # npm audit + signatures, gitleaks, zizmor
+npm run check       # lint + security + tests — everything CI runs
+```
+
+| Script | Tool | Checks |
+|---|---|---|
+| `lint:js` | ESLint (`eslint.config.js`) | Bugs in `main.js`, tests and config: undefined/unused variables, unreachable code |
+| `lint:css` | Stylelint (`.stylelintrc.json`) | Invalid properties, units, selectors, duplicates. Uses the *recommended* preset — errors only, no formatting rules |
+| `lint:html` | html-validate (`.htmlvalidate.json`) | Builds, then validates every page's HTML plus its accessibility preset (e.g. form labels, alt text, button types) |
+| `security:deps` | npm | `npm audit` fails on moderate+ advisories; `npm audit signatures` verifies packages came from the npm registry untampered |
+| `security:secrets` | [gitleaks](https://github.com/gitleaks/gitleaks) | API keys, tokens and passwords anywhere in git history |
+| `security:actions` | [zizmor](https://docs.zizmor.sh/) | Risky GitHub Actions setups: unpinned actions, broad permissions, leaked credentials, injection |
+
+The npm-based tools install with `npm install`. Two need a one-time install
+on your machine: `brew install gitleaks` and `brew install uv` (zizmor runs
+through `uvx`, pinned in `package.json`).
+
+In CI (`.github/workflows/ci.yml`) these run as separate **lint**,
+**security** and **test** jobs on every pull request, so a failure says which
+kind of problem it is. gitleaks runs from its official container there.
+
+**Fixing failures:** `npx eslint . --fix` and `npx stylelint "src/**/*.css" --fix`
+handle the easy ones. For an npm audit failure, `npm audit fix` usually works;
+if no fix exists yet, look at whether the code ships to visitors (only the
+Sveltia bundle does) before deciding to wait. To accept a gitleaks false
+positive, add the fingerprint it prints to a `.gitleaksignore` file.
+
+Actions are pinned to commit SHAs (with the version in a comment) so a
+compromised tag can't change what runs. Renovate updates the pins, the
+gitleaks image and zizmor, and automerges them once CI passes.
+
 ## Deployment
 
 `.github/workflows/deploy.yml`: on push to `main` → checkout, Node 22,

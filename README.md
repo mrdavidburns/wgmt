@@ -11,6 +11,8 @@ Static site for [wholesalegmt.com](https://www.wholesalegmt.com), built with
 npm install
 npm run dev      # local dev server with live reload → http://localhost:8080
 npm run build    # production build → _site/
+npm test         # build checks + browser tests (run `npx playwright install chromium` once first)
+npm run check    # lint + security + tests — everything CI runs on a pull request
 ```
 
 ## How it's put together
