@@ -15,7 +15,8 @@ permalink: /tile/
 
 <div class="grid grid--3" style="padding:8px var(--pad-x) 56px; gap:28px 20px">
   {% for c in tile %}
-    <div class="card">
+    <a class="card" href="{{ c.url | escape }}" target="_blank" rel="noopener"
+       aria-label="{{ c.name | escape }} — View Daltile catalog (opens in a new tab)">
       {% if c.image %}
         <div class="photo"><img src="{{ c.image }}" alt="{{ c.alt }}" loading="lazy"></div>
       {% else %}
@@ -27,7 +28,8 @@ permalink: /tile/
       {% endif %}
       <span class="card__title card__title--lg">{{ c.name }}</span>
       <span class="card__meta" style="font-size:13px">{{ c.desc }}</span>
-    </div>
+      <span class="text-link" style="margin-top:auto;align-self:flex-start">View catalog →</span>
+    </a>
   {% endfor %}
 </div>
 
