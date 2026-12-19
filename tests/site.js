@@ -2,7 +2,7 @@
 // Both run against the production-style build in _site/, made with
 // PATH_PREFIX=/wgmt/ (npm run build:pages) — the same build CI deploys.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, resolve, sep } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
@@ -28,13 +28,24 @@ export const htmlFiles = () => siteFiles().filter((f) => f.endsWith(".html"));
 
 /** Map a URL path like /wgmt/about/ to the file that serves it, or null. */
 export function fileForUrlPath(urlPath) {
-  let path = decodeURIComponent(urlPath.split(/[?#]/)[0]);
+  let path;
+  try {
+    path = decodeURIComponent(urlPath.split(/[?#]/)[0]);
+  } catch {
+    return null;
+  }
   if (!path.startsWith(PREFIX)) return null;
   path = path.slice(PREFIX.length);
   const candidates = path === "" || path.endsWith("/")
     ? [`${path}index.html`]
     : [path, `${path}/index.html`, `${path}.html`];
-  return candidates.find((c) => existsSync(join(SITE, c)) && statSync(join(SITE, c)).isFile()) ?? null;
+  return candidates.find((candidate) => {
+    if (candidate.includes("\0")) return false;
+    const fullPath = resolve(SITE, candidate);
+    const relativePath = relative(SITE, fullPath);
+    if (relativePath === ".." || relativePath.startsWith(`..${sep}`) || isAbsolute(relativePath)) return false;
+    return existsSync(fullPath) && statSync(fullPath).isFile();
+  }) ?? null;
 }
 
 /** Turn an HTML file path into the URL path it's served at: about/index.html → /wgmt/about/ */

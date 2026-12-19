@@ -16,7 +16,8 @@ npm run build        # root-path build → _site/
 npm run build:pages  # build exactly like CI (PATH_PREFIX=/wgmt/)
 ```
 
-Node 22+ (CI uses 22; anything ≥18 works).
+Node `^22.22.2`, `^24.15.0`, or `>=26` (CI uses 26). The `engines` field in
+`package.json` records the supported versions required by the lint tooling.
 
 ## Architecture
 
@@ -193,7 +194,7 @@ gitleaks image and zizmor, and automerges them once CI passes.
 
 ## Deployment
 
-`.github/workflows/deploy.yml`: on push to `main` → checkout, Node 22,
+`.github/workflows/deploy.yml`: on push to `main` → checkout, Node 26,
 `npm ci`, `PATH_PREFIX=/wgmt/ npx eleventy`, upload `_site/`, deploy with
 `actions/deploy-pages`. No secrets required (uses the built-in `GITHUB_TOKEN`
 via Pages OIDC).

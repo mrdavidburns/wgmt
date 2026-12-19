@@ -43,12 +43,24 @@ permalink: /tile/
 
   <div class="embed-note" style="margin:0 0 24px">
     <span class="kicker" style="font-size:11px">Product catalog · PDF</span>
-    <p>Viewing on a phone? <a href="{{ tilePage.catalog.pdfUrl }}" target="_blank" rel="noopener">Open the catalog in a new tab</a> — it&rsquo;s easier to pinch and zoom.</p>
+    <p>Use the controls below to browse the catalog. <a href="{{ tilePage.catalog.pdfUrl }}" target="_blank" rel="noopener">Open the original PDF in a new tab</a> if you prefer your browser&rsquo;s built-in viewer.</p>
   </div>
 
-  <div class="embed-frame" style="margin:0 0 32px">
-    <iframe src="{{ tilePage.catalog.pdfUrl }}" title="Daltile product catalog (PDF)" loading="lazy"></iframe>
+  <div class="pdf-viewer" data-pdf-viewer data-pdf-url="{{ tilePage.catalog.pdfUrl }}" style="margin:0 0 32px">
+    <div class="pdf-viewer__toolbar" role="group" aria-label="PDF controls">
+      <button type="button" data-page-prev aria-label="Previous page">Previous</button>
+      <label>Page <input data-page-number type="number" min="1" value="1" aria-label="Current page"> <span>of <span data-page-count>—</span></span></label>
+      <button type="button" data-page-next aria-label="Next page">Next</button>
+      <span class="pdf-viewer__spacer"></span>
+      <button type="button" data-zoom-out aria-label="Zoom out">−</button>
+      <span data-zoom-label>100%</span>
+      <button type="button" data-zoom-in aria-label="Zoom in">+</button>
+    </div>
+    <p class="pdf-viewer__status" data-pdf-status role="status" aria-live="polite">Loading catalog…</p>
+    <div class="pdf-viewer__canvas-wrap"><canvas data-pdf-canvas role="img" aria-label="Daltile catalog page"></canvas></div>
+    <noscript><p>Enable JavaScript to view the catalog, or <a href="{{ tilePage.catalog.pdfUrl }}">open the PDF directly</a>.</p></noscript>
   </div>
+  <script type="module" src="/assets/js/tile-pdf-viewer.js"></script>
 
   <div class="app-links">
     <span class="app-links__label">Get the Daltile ProExchange app:</span>
