@@ -13,7 +13,24 @@ backend:
 
 site_url: https://mrdavidburns.github.io/wgmt/
 display_url: https://mrdavidburns.github.io/wgmt/
-logo_url: https://mrdavidburns.github.io/wgmt/assets/img/logo-180.png
+app_title: WGMT Content Editor
+logo:
+  src: ../assets/img/logo-180.png
+
+# Match the site palette in assets/css/main.css.
+theme:
+  colors:
+    background:
+      light: '#f5f2ec'
+      dark: '#2b2926'
+    accent:
+      light: '#8a6d3f'
+      dark: '#b39b6f'
+    neutral: '#2b2926'
+  fonts:
+    body: 'Instrument Sans, sans-serif'
+    heading: 'Libre Caslon Display, Georgia, serif'
+  border_radius: 2
 
 media_folder: src/assets/img
 public_folder: /assets/img

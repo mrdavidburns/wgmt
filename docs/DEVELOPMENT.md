@@ -3,7 +3,7 @@
 ## Stack
 
 - **[Eleventy 3](https://www.11ty.dev/)** — static site generator, Nunjucks templates
-- **No CSS framework** — one hand-written stylesheet (`src/assets/css/main.css`) implementing the design system from the Claude Design prototype
+- **No CSS framework** — `src/assets/css/main.css` implements the design system. The site and editor share font definitions in `src/assets/css/fonts.css`.
 - **Vanilla JS** (`src/assets/js/main.js`) — the site fully works with JS disabled; JS adds mobile nav, stone filtering/favorites, and AJAX form submission
 - **GitHub Actions → GitHub Pages** deployment
 
@@ -215,7 +215,7 @@ editable in the CMS.
 - `.card` sets `display:flex`, which would beat the `hidden` attribute's UA
   style — `[hidden]{display:none!important}` in the reset guards this. Keep it.
 - Canonical/OG/JSON-LD URLs are built from `url` in `site.json` — update that
-  one field (plus `site_url`/`display_url`/`logo_url` in `src/admin/config.yml`
+  one field (plus `site_url`/`display_url` in `src/admin/config.yml`
   and `ALLOWED_DOMAINS` on the auth worker) when the custom domain goes live.
 - Photo/caption pairing on /gallery/ and the material cards was matched to the
   best available photos from the old site's media library — worth a client

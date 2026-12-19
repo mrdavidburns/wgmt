@@ -66,7 +66,14 @@ runs at `*.workers.dev`, the site stays on GitHub Pages). Steps:
    `main` and redeploys the site (~1 minute).
 
 When the custom domain goes live, update `ALLOWED_DOMAINS` on the worker and
-`site_url` / `display_url` / `logo_url` in `config.yml`.
+`site_url` / `display_url` in `config.yml`. The logo uses a relative path.
+
+## Editor appearance
+
+The `theme` section of `src/admin/config.yml` sets the editor colors and
+typography for both light and dark modes. The site and editor share
+`src/assets/css/fonts.css`. The sign-in layout and selected collection
+highlight live in `src/admin/theme.css`.
 
 ## Updating the CMS
 
