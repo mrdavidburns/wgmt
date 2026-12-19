@@ -2,14 +2,21 @@
 // Renovate update to @sveltia/cms can break it without breaking the build.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, SITE, readSite } from "../site.js";
 
-test("Sveltia CMS bundle is copied into /admin/", () => {
+test("Sveltia CMS bundle and lazy-loaded modules are copied into /admin/", () => {
   const bundle = join(SITE, "admin/sveltia-cms.js");
   assert.ok(existsSync(bundle), "admin/sveltia-cms.js missing — did the package move its dist file?");
   assert.ok(statSync(bundle).size > 100_000, "admin/sveltia-cms.js is suspiciously small");
+
+  const chunks = join(ROOT, "node_modules/@sveltia/cms/dist/chunks");
+  for (const file of readdirSync(chunks, { recursive: true })) {
+    if (file.endsWith(".js")) {
+      assert.ok(existsSync(join(SITE, "admin/chunks", file)), `Missing CMS module: ${file}`);
+    }
+  }
 });
 
 test("admin page loads the bundle and its config", () => {
