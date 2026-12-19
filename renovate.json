@@ -1,19 +1,40 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":semanticCommitsDisabled"],
+  "extends": ["config:recommended", ":semanticCommitsDisabled", "helpers:pinGitHubActionDigests"],
   "timezone": "America/New_York",
   "schedule": ["before 9am on monday"],
   "prConcurrentLimit": 3,
   "packageRules": [
     {
-      "description": "Auto-merge patch and minor updates once CI passes — low risk for a static site with a build check",
-      "matchUpdateTypes": ["minor", "patch"],
+      "description": "Auto-merge patch, minor and pinned-digest updates once CI (lint, security, tests) passes",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
     },
     {
       "description": "Sveltia CMS bundle is copied into the deployed site — group its updates so they're easy to spot",
       "matchPackageNames": ["@sveltia/cms"],
       "groupName": "Sveltia CMS"
+    },
+    {
+      "description": "Lint tooling updates together, since a new rule can fail several checks at once",
+      "matchPackageNames": ["eslint", "@eslint/js", "globals", "stylelint", "stylelint-config-recommended", "html-validate"],
+      "groupName": "lint tooling"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "gitleaks container image used by the CI secret scan",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["(?<depName>ghcr\\.io/gitleaks/gitleaks):(?<currentValue>v[\\d.]+)@(?<currentDigest>sha256:[a-f0-9]+)"],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "description": "zizmor version used by `npm run security:actions`",
+      "customType": "regex",
+      "managerFilePatterns": ["/^package\\.json$/"],
+      "matchStrings": ["uvx (?<depName>zizmor)@(?<currentValue>[\\d.]+)"],
+      "datasourceTemplate": "pypi"
     }
   ],
   "lockFileMaintenance": { "enabled": true, "schedule": ["before 9am on the first day of the month"] }

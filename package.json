@@ -7,10 +7,29 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "build:pages": "PATH_PREFIX=/wgmt/ eleventy"
+    "build:pages": "PATH_PREFIX=/wgmt/ eleventy",
+    "test": "npm run test:build && npm run test:e2e",
+    "test:build": "npm run build:pages -- --quiet && node --test \"tests/build/*.test.js\"",
+    "test:e2e": "playwright test",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:html": "npm run build:pages -- --quiet && html-validate \"_site/**/*.html\"",
+    "security": "npm run security:deps && npm run security:secrets && npm run security:actions",
+    "security:deps": "npm audit --audit-level=moderate && npm audit signatures",
+    "security:secrets": "gitleaks git --redact --no-banner .",
+    "security:actions": "uvx zizmor@1.33.1 .github/workflows",
+    "check": "npm run lint && npm run security && npm test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
-    "@sveltia/cms": "^0.170.5"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@sveltia/cms": "^0.170.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.29.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended": "^19.1.0"
   }
 }

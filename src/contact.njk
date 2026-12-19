@@ -12,7 +12,7 @@ schemaType: ContactPage
     <h1 style="font-size:clamp(30px,4vw,42px)">{{ contactPage.heading }}</h1>
     <p class="lede lede--sm">{{ contactPage.lede }}</p>
 
-    <form data-estimate-form data-thanks-url="/thanks/" action="https://formspree.io/f/{{ site.formspreeId }}" method="POST">
+    <form data-estimate-form data-thanks-url="{{ '/thanks/' | url }}" action="https://formspree.io/f/{{ site.formspreeId }}" method="POST">
       <div class="form-row" style="margin-bottom:22px">
         <div class="field">
           <label for="f-name">NAME</label>

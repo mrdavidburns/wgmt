@@ -24,7 +24,7 @@ permalink: /countertops/
   <div class="filterbar__chips" role="group" aria-label="Filter stones by type">
     {% set filters = ["All", "Quartz", "Granite", "Marble", "Natural Stone"] %}
     {% for f in filters %}
-      <button class="chip" data-filter="{{ f }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f }}</button>
+      <button type="button" class="chip" data-filter="{{ f }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ f }}</button>
     {% endfor %}
   </div>
   <span class="filterbar__count" data-stone-count>{{ stones | length }} stones</span>
@@ -37,7 +37,7 @@ permalink: /countertops/
         <div class="photo">
           <img src="{{ s.image }}" alt="{{ s.name }} slab" loading="lazy">
           {% if s.inShowroom %}<span class="stone__badge">IN SHOWROOM</span>{% endif %}
-          <button class="stone__fav" data-stone="{{ s.name }}" aria-pressed="false" title="Save favorite" aria-label="Save {{ s.name }} as favorite">♡</button>
+          <button type="button" class="stone__fav" data-stone="{{ s.name }}" aria-pressed="false" title="Save favorite" aria-label="Save {{ s.name }} as favorite">♡</button>
         </div>
       {% else %}
         {% set c1 = s.bg.split(',') | first %}
@@ -45,7 +45,7 @@ permalink: /countertops/
         <div class="ph {% if s.dark %}ph--dark{% endif %}" style="background:repeating-linear-gradient(45deg, {{ c1 }}, {{ c1 }} 10px, {{ c2 }} 10px, {{ c2 }} 20px)">
           <span>{{ s.name | lower }} slab</span>
           {% if s.inShowroom %}<span class="stone__badge">IN SHOWROOM</span>{% endif %}
-          <button class="stone__fav" data-stone="{{ s.name }}" aria-pressed="false" title="Save favorite" aria-label="Save {{ s.name }} as favorite">♡</button>
+          <button type="button" class="stone__fav" data-stone="{{ s.name }}" aria-pressed="false" title="Save favorite" aria-label="Save {{ s.name }} as favorite">♡</button>
         </div>
       {% endif %}
       <div class="stone__head">
