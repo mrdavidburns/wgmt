@@ -1,5 +1,31 @@
 /* WGMT — progressive enhancement. Site works without JS; this adds:
-   mobile nav, stone-library filtering + favorites, AJAX form submit. */
+   mobile nav, MSI catalog sizing, stone-library filtering + favorites, AJAX form submit. */
+
+// MSI reports its content height on load, resize and catalog filter changes.
+document.querySelectorAll('iframe[data-msi-catalog]').forEach((frame) => {
+  // MSI can send a size before the iframe load event. The Location object
+  // changes with the document, even though contentWindow stays the same.
+  let sizedLocation;
+  window.addEventListener('message', ({ origin, source, data }) => {
+    if (origin !== 'https://www.msisurfaces.com' || source !== frame.contentWindow) return;
+    if (!Array.isArray(data) || data[0] !== 'setHeight') return;
+    const height = data[1];
+    if (!Number.isFinite(height) || height <= 0 || height > 100000) return;
+    sizedLocation = source.location;
+    frame.style.height = Math.ceil(height) + 'px';
+  });
+
+  // Product pages without a size report need the scrollable CSS fallback.
+  frame.addEventListener('load', () => {
+    if (!sizedLocation || sizedLocation === frame.contentWindow.location) return;
+    const { top, bottom } = frame.getBoundingClientRect();
+    if (document.activeElement === frame && top < 0 && bottom > 0) {
+      window.scrollBy(0, top - document.querySelector('.header').offsetHeight);
+    }
+    frame.style.removeProperty('height');
+    sizedLocation = undefined;
+  });
+});
 
 // ---- Mobile nav ----
 const toggle = document.querySelector('.header__toggle');
