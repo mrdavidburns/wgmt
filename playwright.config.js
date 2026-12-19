@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   // Build the same way CI deploys (under /wgmt/), then serve it like GitHub Pages.
   webServer: {
-    command: `npm run build:pages -- --quiet && node tests/serve.js`,
+    command: "node tests/serve.js",
     url: `http://localhost:${PORT}/wgmt/`,
     env: { PORT: String(PORT) },
     reuseExistingServer: !process.env.CI,

@@ -4,13 +4,16 @@
   "description": "Wholesale Granite Marble & Tile — static site (Eleventy)",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
     "build:pages": "PATH_PREFIX=/wgmt/ eleventy",
     "test": "npm run test:build && npm run test:e2e",
     "test:build": "npm run build:pages -- --quiet && node --test \"tests/build/*.test.js\"",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build:pages -- --quiet && playwright test",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.css\"",
@@ -36,5 +39,8 @@
     "html-validate": "^11.29.0",
     "stylelint": "^18.2.0",
     "stylelint-config-recommended": "^19.1.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
   }
 }

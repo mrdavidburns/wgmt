@@ -6,6 +6,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // PDF.js is used by the tile catalog's first-party viewer. Keep the viewer
+  // and worker self-hosted so GitHub Pages does not depend on a CDN at runtime.
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/pdfjs-dist/build/pdf.mjs": "assets/vendor/pdfjs/pdf.mjs",
+    "node_modules/pdfjs-dist/build/pdf.worker.mjs": "assets/vendor/pdfjs/pdf.worker.mjs",
+  });
 
   // Sveltia CMS admin: static page + self-hosted bundle (no CDN at runtime).
   // Passthrough only — ignored as templates so /admin/ stays out of
