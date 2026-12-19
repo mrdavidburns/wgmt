@@ -492,6 +492,7 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: desc, label: Description, widget: string }
+              - { name: url, label: Catalog URL, widget: string }
               - { name: bg, label: Placeholder Colors, widget: string, hint: "Two hex colors, comma-separated — used when no image is set" }
               - { name: image, label: Image, widget: image, required: false }
               - { name: alt, label: Image Alt Text, widget: string, required: false }
