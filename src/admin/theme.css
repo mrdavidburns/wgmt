@@ -1,0 +1,39 @@
+/* Mark the selected collection without changing the keyboard focus outline. */
+.app-shell .sui.treeitem[aria-selected="true"] {
+  background-color: color-mix(in srgb, var(--sui-color-accent) 18%, transparent);
+  box-shadow: inset 3px 0 var(--sui-color-accent);
+}
+
+/* Sign-in title and actions */
+.app-shell .app-frame > .inner > h1 {
+  color: light-dark(#2b2926, #f5f2ec);
+  font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.app-frame > .inner > h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin: 1.25rem auto 0;
+  background: var(--sui-color-accent);
+}
+
+.app-frame > .inner > h1 ~ .buttons .button {
+  min-height: 46px;
+  letter-spacing: .04em;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.app-frame > .inner > h1 ~ .buttons .button.primary {
+  background: light-dark(#2b2926, #e8e2d6);
+  color: light-dark(#f5f2ec, #2b2926);
+}
+
+.app-frame > .inner > h1 ~ .buttons .button.primary:hover {
+  background: var(--sui-color-accent);
+  color: light-dark(white, #2b2926);
+}
